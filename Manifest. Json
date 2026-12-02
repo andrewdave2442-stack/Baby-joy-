@@ -2,17 +2,29 @@
 {
   "name": "BabyJoy - Little Fun World",
   "short_name": "BabyJoy",
-  "description": "A colourful world of learning, music, animals and games.",
-  "start_url": "./",
+  "description": "A colourful world of fun, music, games and learning for little ones.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#fff0f7",
   "theme_color": "#ff83b8",
+  "categories": [
+    "education",
+    "entertainment",
+    "kids"
+  ],
   "icons": [
     {
-      "src": "./File00000000",
-      "sizes": "any",
+      "src": "./icons/babyjoy-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/babyjoy-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
