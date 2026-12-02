@@ -1,167 +1,4540 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff83b8">
+
 <title>BabyJoy - Little Fun World</title>
+
+<meta name="description"
+content="BabyJoy is a colourful world of games, music, animals and learning for little explorers.">
+
 <style>
-body {
+
+* {
+  box-sizing: border-box;
   margin: 0;
-  text-align: center;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
   font-family: Arial, sans-serif;
   background: #fff0f7;
   color: #663399;
+  text-align: center;
+  min-height: 100vh;
 }
+
 header {
-  background: #ff83b8;
+  background: linear-gradient(
+    135deg,
+    #ff83b8,
+    #ffb6d5,
+    #a78bfa
+  );
   color: white;
-  padding: 25px;
-  font-size: 28px;
+  padding: 25px 12px;
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 4px 12px #d99abb;
 }
-.card {
-  background: white;
-  margin: 15px;
-  padding: 20px;
-  border-radius: 20px;
+
+header h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
 }
-button {
+
+header p {
+  font-size: 15px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 15px 8px;
+}
+
+nav button {
   background: #8b72ee;
   color: white;
   border: none;
-  padding: 16px;
-  margin: 7px;
-  border-radius: 15px;
-  font-size: 20px;
+  padding: 12px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
 }
+
+nav button:active {
+  transform: scale(.95);
+}
+
+main {
+  padding: 15px;
+}
+
+.page {
+  display: none;
+  animation: appear .4s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome {
+  background: white;
+  padding: 25px 15px;
+  border-radius: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px #ead1e2;
+}
+
+.welcome h2 {
+  color: #ff65a3;
+  margin-bottom: 12px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.category {
+  background: white;
+  padding: 20px 10px;
+  border-radius: 22px;
+  box-shadow: 0 4px 10px #e7c9dc;
+  cursor: pointer;
+}
+
+.category .emoji {
+  font-size: 45px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.category h3 {
+  font-size: 17px;
+  color: #8055bd;
+}
+
+footer {
+  background: #ff83b8;
+  color: white;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+@media (max-width: 380px) {
+  nav button {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+}
+
 </style>
 </head>
+
 <body>
+
 <header>
-🌈 BabyJoy 🌈
-<br><small>Little Fun World</small>
+  <h1>🌈 BabyJoy 🌈</h1>
+  <p>Little Fun World</p>
+  <p>Play • Learn • Discover • Dream</p>
 </header>
 
-<div class="card">
-<h2>⭐ Welcome, Little Star!</h2>
-<p>Let's play and learn!</p>
-</div>
+<nav>
+  <button onclick="showPage('home')">🏠 Home</button>
+  <button onclick="showPage('animals')">🐘 Animals</button>
+  <button onclick="showPage('games')">🎮 Games</button>
+  <button onclick="showPage('music')">🎵 Music</button>
+  <button onclick="showPage('learning')">📚 Learning</button>
+  <button onclick="showPage('sleep')">🌙 Sleep</button>
+</nav>
 
-<div class="card">
-<h2>🐾 Animal Sounds</h2>
-<button onclick="animal('dog')">🐶 Dog</button>
-<button onclick="animal('cat')">🐱 Cat</button>
-<button onclick="animal('cow')">🐮 Cow</button>
-<button onclick="animal('duck')">🦆 Duck</button>
-<p id="message">Tap an animal to hear a sound!</p>
-</div>
+<main>
 
-<div class="card">
-<h2>🫧 Bubble Fun</h2>
-<button onclick="alert('Pop! Pop! Pop!')">Pop bubbles!</button>
-</div>
+<section id="home" class="page active">
 
-<div class="card">
-<h2>🌙 Sweet Dreams</h2>
-<p>Rest and relax, little star!</p>
-</div>
+  <div class="welcome">
+    <h2>⭐ Welcome, Little Star!</h2>
+    <p>Let's play and learn!</p>
+    <p>Welcome to a magical world full of fun.</p>
+  </div>
+
+  <h2>Explore BabyJoy</h2>
+
+  <div class="category-grid">
+
+    <div class="category"
+    onclick="showPage('animals')">
+      <span class="emoji">🐘</span>
+      <h3>Animal World</h3>
+    </div>
+
+    <div class="category"
+    onclick="showPage('games')">
+      <span class="emoji">🎈</span>
+      <h3>Games World</h3>
+    </div>
+
+    <div class="category"
+    onclick="showPage('music')">
+      <span class="emoji">🎵</span>
+      <h3>Music World</h3>
+    </div>
+
+    <div class="category"
+    onclick="showPage('learning')">
+      <span class="emoji">📚</span>
+      <h3>Learning World</h3>
+    </div>
+
+    <div class="category"
+    onclick="showPage('sleep')">
+      <span class="emoji">🌙</span>
+      <h3>Sleep World</h3>
+    </div>
+
+  </div>
+
+</section>
+</main>
+</body>
+</html>
+
+<style>
+
+/* BABYJOY EXTRA DESIGN */
+
+:root {
+  --pink: #ff83b8;
+  --purple: #9674ed;
+  --yellow: #ffda72;
+  --blue: #83d9ff;
+  --green: #91e6b0;
+  --white: #ffffff;
+}
+
+button {
+  transition: transform .2s ease,
+              background .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+  filter: brightness(1.06);
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+.category {
+  transition: transform .3s ease,
+              box-shadow .3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.category:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px #d8b5e5;
+}
+
+.category .emoji {
+  animation: gentleBounce 2s infinite;
+}
+
+@keyframes gentleBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.welcome {
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome::before {
+  content: "⭐";
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  font-size: 25px;
+  animation: twinkle 2s infinite;
+}
+
+.welcome::after {
+  content: "🌈";
+  position: absolute;
+  bottom: 8px;
+  right: 15px;
+  font-size: 28px;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: .4;
+    transform: scale(.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* COLOURFUL BACKGROUND */
+
+body {
+  background-image:
+    radial-gradient(
+      circle at 10% 15%,
+      #ffe0ef 0,
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 90% 35%,
+      #e8dcff 0,
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 50% 90%,
+      #dff7ff 0,
+      transparent 30%
+    );
+  background-attachment: fixed;
+}
+
+/* PAGE HEADINGS */
+
+.page h2 {
+  margin: 18px 0;
+  color: #9a62ce;
+}
+
+.page p {
+  line-height: 1.7;
+}
+
+/* SECTION CONTAINERS */
+
+.content-box {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 22px;
+  box-shadow: 0 4px 12px #ead1e2;
+}
+
+/* BIG BABY FRIENDLY BUTTONS */
+
+.big-button {
+  background: linear-gradient(
+    135deg,
+    #ff83b8,
+    #a78bfa
+  );
+
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 16px 22px;
+  margin: 8px;
+  font-size: 18px;
+  min-height: 55px;
+  cursor: pointer;
+}
+
+/* ANIMATED STARS */
+
+.star {
+  display: inline-block;
+  animation: rotateStar 4s linear infinite;
+}
+
+@keyframes rotateStar {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (min-width: 600px) {
+
+  .category-grid {
+    grid-template-columns:
+      repeat(3, 1fr);
+  }
+
+  main {
+    max-width: 850px;
+    margin: auto;
+  }
+
+}
+
+@media (max-width: 320px) {
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+</style>
+
+<!-- BABYJOY DECORATIONS -->
+
+<div id="floatingDecorations"></div>
 
 <script>
-function animal(name) {
-  const audio = new (window.AudioContext || window.webkitAudioContext)();
-  const sounds = {
-    dog: [300, 180, 300],
-    cat: [650, 500, 650],
-    cow: [180, 140, 180],
-    duck: [500, 350, 500]
+
+/* CREATE FLOATING DECORATIONS */
+
+function createBabyJoyDecorations() {
+
+  const container =
+    document.getElementById(
+      "floatingDecorations"
+    );
+
+  if (!container) return;
+
+  const decorations = [
+    "⭐", "✨", "🌸", "💖",
+    "🌈", "🦋", "☁️"
+  ];
+
+  for (let i = 0; i < 8; i++) {
+
+    const item =
+      document.createElement("span");
+
+    item.textContent =
+      decorations[
+        Math.floor(
+          Math.random() *
+          decorations.length
+        )
+      ];
+
+    item.style.position = "fixed";
+    item.style.left =
+      Math.random() * 95 + "%";
+
+    item.style.top =
+      Math.random() * 90 + "%";
+
+    item.style.fontSize =
+      (15 + Math.random() * 15) + "px";
+
+    item.style.opacity = "0.35";
+    item.style.pointerEvents = "none";
+    item.style.zIndex = "-1";
+
+    container.appendChild(item);
+  }
+
+}
+
+createBabyJoyDecorations();
+
+</script>
+
+<!-- END OF SECTION 2 -->
+
+<!-- ================================= -->
+<!-- BABYJOY ANIMAL WORLD -->
+<!-- ================================= -->
+
+<section id="animals" class="page">
+
+  <h2>🐘 Welcome to Animal World!</h2>
+
+  <p>Meet wonderful animals and discover their sounds!</p>
+
+  <div class="content-box">
+
+    <div id="animalDisplay">
+
+      <div style="font-size:90px">
+        🐘
+      </div>
+
+      <h2>Meet the Animals!</h2>
+
+      <p>Tap an animal below to discover it.</p>
+
+    </div>
+
+    <button
+      class="big-button"
+      onclick="playAnimalSound()">
+      🔊 Play Animal Sound
+    </button>
+
+    <button
+      class="big-button"
+      onclick="stopAnimalSound()">
+      🔇 Stop Sound
+    </button>
+
+  </div>
+
+  <h2>Choose an Animal</h2>
+
+  <div class="category-grid">
+
+    <div class="category"
+    onclick="selectAnimal('Elephant')">
+      <span class="emoji">🐘</span>
+      <h3>Elephant</h3>
+    </div>
+
+    <div class="category"
+    onclick="selectAnimal('Lion')">
+      <span class="emoji">🦁</span>
+      <h3>Lion</h3>
+    </div>
+
+    <div class="category"
+    onclick="selectAnimal('Monkey')">
+      <span class="emoji">🐒</span>
+      <h3>Monkey</h3>
+    </div>
+
+    <div class="category"
+    onclick="selectAnimal('Dog')">
+      <span class="emoji">🐶</span>
+      <h3>Dog</h3>
+    </div>
+
+    <div class="category"
+    onclick="selectAnimal('Cat')">
+      <span class="emoji">🐱</span>
+      <h3>Cat</h3>
+    </div>
+
+    <div class="category"
+    onclick="selectAnimal('Cow')">
+      <span class="emoji">🐮</span>
+      <h3>Cow</h3>
+    </div>
+
+    <div class="category"
+    onclick="selectAnimal('Duck')">
+      <span class="emoji">🦆</span>
+      <h3>Duck</h3>
+    </div>
+
+    <div class="category"
+    onclick="selectAnimal('Sheep')">
+      <span class="emoji">🐑</span>
+      <h3>Sheep</h3>
+    </div>
+
+    <div class="category"
+    onclick="selectAnimal('Horse')">
+      <span class="emoji">🐴</span>
+      <h3>Horse</h3>
+    </div>
+
+    <div class="category"
+    onclick="selectAnimal('Pig')">
+      <span class="emoji">🐷</span>
+      <h3>Pig</h3>
+    </div>
+
+    <div class="category"
+    onclick="selectAnimal('Chicken')">
+      <span class="emoji">🐔</span>
+      <h3>Chicken</h3>
+    </div>
+
+    <div class="category"
+    onclick="selectAnimal('Frog')">
+      <span class="emoji">🐸</span>
+      <h3>Frog</h3>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+
+/* =================================
+   ANIMAL INFORMATION
+================================= */
+
+const babyJoyAnimals = {
+
+  Elephant: {
+    emoji: "🐘",
+    sound: "The elephant makes a trumpet sound!",
+    description:
+      "Elephants are large animals with long trunks."
+  },
+
+  Lion: {
+    emoji: "🦁",
+    sound: "The lion roars!",
+    description:
+      "Lions are big cats known for their roars."
+  },
+
+  Monkey: {
+    emoji: "🐒",
+    sound: "The monkey chatters!",
+    description:
+      "Monkeys love climbing and playing."
+  },
+
+  Dog: {
+    emoji: "🐶",
+    sound: "The dog barks!",
+    description:
+      "Dogs are friendly animals."
+  },
+
+  Cat: {
+    emoji: "🐱",
+    sound: "The cat meows!",
+    description:
+      "Cats make a soft meowing sound."
+  },
+
+  Cow: {
+    emoji: "🐮",
+    sound: "The cow moos!",
+    description:
+      "Cows live on farms and give milk."
+  },
+
+  Duck: {
+    emoji: "🦆",
+    sound: "The duck quacks!",
+    description:
+      "Ducks enjoy swimming in water."
+  },
+
+  Sheep: {
+    emoji: "🐑",
+    sound: "The sheep baas!",
+    description:
+      "Sheep have soft wool."
+  },
+
+  Horse: {
+    emoji: "🐴",
+    sound: "The horse neighs!",
+    description:
+      "Horses are strong animals that can run."
+  },
+
+  Pig: {
+    emoji: "🐷",
+    sound: "The pig oinks!",
+    description:
+      "Pigs are intelligent farm animals."
+  },
+
+  Chicken: {
+    emoji: "🐔",
+    sound: "The chicken clucks!",
+    description:
+      "Chickens lay eggs."
+  },
+
+  Frog: {
+    emoji: "🐸",
+    sound: "The frog croaks!",
+    description:
+      "Frogs can jump and live near water."
+  }
+
+};
+
+/* CURRENT ANIMAL */
+
+let currentAnimal = null;
+
+/* SELECT ANIMAL */
+
+function selectAnimal(name) {
+
+  const animal =
+    babyJoyAnimals[name];
+
+  if (!animal) return;
+
+  currentAnimal = name;
+
+  stopAnimalSound();
+
+  const display =
+    document.getElementById(
+      "animalDisplay"
+    );
+
+  display.innerHTML = `
+
+    <div style="
+      font-size:100px;
+      animation: gentleBounce 1.5s infinite;
+    ">
+      ${animal.emoji}
+    </div>
+
+    <h2>${name}</h2>
+
+    <p>${animal.description}</p>
+
+    <p style="
+      color:#ff65a3;
+      font-weight:bold;
+    ">
+      ${animal.sound}
+    </p>
+
+  `;
+
+  speakAnimal(name);
+
+}
+
+/* ANIMAL VOICE */
+
+function speakAnimal(name) {
+
+  if (!("speechSynthesis" in window)) {
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const animal =
+    babyJoyAnimals[name];
+
+  const message =
+    new SpeechSynthesisUtterance(
+      animal.sound
+    );
+
+  message.rate = 0.85;
+  message.pitch = 1.15;
+  message.volume = 1;
+
+  window.speechSynthesis.speak(
+    message
+  );
+
+}
+
+/* PLAY ANIMAL SOUND BUTTON */
+
+function playAnimalSound() {
+
+  if (!currentAnimal) {
+    alert("Please choose an animal first!");
+    return;
+  }
+
+  speakAnimal(currentAnimal);
+
+}
+
+/* STOP ANIMAL SOUND */
+
+function stopAnimalSound() {
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+}
+
+</script>
+
+<!-- END ANIMAL WORLD -->
+
+
+<!-- ================================= -->
+<!-- BABYJOY GAMES WORLD -->
+<!-- ================================= -->
+
+<section id="games" class="page">
+
+  <h2>🎮 Welcome to Games World!</h2>
+
+  <p>Let's play, explore and have fun!</p>
+
+  <!-- GAME MENU -->
+
+  <div class="content-box">
+
+    <h2>🎈 Balloon Adventure</h2>
+
+    <p>Pop the balloons before time runs out!</p>
+
+    <div style="
+      display:flex;
+      justify-content:space-around;
+      flex-wrap:wrap;
+      gap:12px;
+      margin:15px;
+    ">
+
+      <div>
+        <h3>⭐ Score</h3>
+        <span id="balloonScore">0</span>
+      </div>
+
+      <div>
+        <h3>⏰ Time</h3>
+        <span id="balloonTime">30</span>
+      </div>
+
+      <div>
+        <h3>🏆 Level</h3>
+        <span id="balloonLevel">1</span>
+      </div>
+
+    </div>
+
+    <div id="balloonArea" style="
+      min-height:280px;
+      background:#eaf7ff;
+      border-radius:20px;
+      position:relative;
+      overflow:hidden;
+      margin:15px 0;
+      border:3px solid #b8e7ff;
+    ">
+
+      <p id="balloonMessage"
+      style="padding:25px">
+        Press START to begin!
+      </p>
+
+    </div>
+
+    <button class="big-button"
+    onclick="startBalloonGame()">
+      ▶ START GAME
+    </button>
+
+    <button class="big-button"
+    onclick="stopBalloonGame()">
+      ⏹ STOP
+    </button>
+
+  </div>
+
+  <!-- COLOUR GAME -->
+
+  <div class="content-box">
+
+    <h2>🌈 Colour Matching</h2>
+
+    <p id="colourQuestion">
+      Find the RED colour!
+    </p>
+
+    <div class="category-grid">
+
+      <button
+      style="background:red;color:white;padding:25px;border:0;border-radius:20px"
+      onclick="checkColour('red')">
+        RED
+      </button>
+
+      <button
+      style="background:blue;color:white;padding:25px;border:0;border-radius:20px"
+      onclick="checkColour('blue')">
+        BLUE
+      </button>
+
+      <button
+      style="background:yellow;color:#663399;padding:25px;border:0;border-radius:20px"
+      onclick="checkColour('yellow')">
+        YELLOW
+      </button>
+
+      <button
+      style="background:green;color:white;padding:25px;border:0;border-radius:20px"
+      onclick="checkColour('green')">
+        GREEN
+      </button>
+
+    </div>
+
+    <h3 id="colourResult">
+      ⭐ Let's learn colours!
+    </h3>
+
+    <p>Points: <span id="colourScore">0</span></p>
+
+  </div>
+
+  <!-- SHAPE GAME -->
+
+  <div class="content-box">
+
+    <h2>🔺 Shape Explorer</h2>
+
+    <p id="shapeQuestion">
+      Find the CIRCLE!
+    </p>
+
+    <div class="category-grid">
+
+      <button class="big-button"
+      onclick="checkShape('circle')">
+        🔴 Circle
+      </button>
+
+      <button class="big-button"
+      onclick="checkShape('square')">
+        🟦 Square
+      </button>
+
+      <button class="big-button"
+      onclick="checkShape('triangle')">
+        🔺 Triangle
+      </button>
+
+    </div>
+
+    <h3 id="shapeResult">
+      Let's discover shapes!
+    </h3>
+
+  </div>
+
+</section>
+
+<script>
+
+/* =================================
+   BALLOON GAME
+================================= */
+
+let balloonScore = 0;
+let balloonLevel = 1;
+let balloonSeconds = 30;
+let balloonTimer = null;
+let balloonSpawner = null;
+let balloonRunning = false;
+
+const balloonColours = [
+  "#ff6384",
+  "#ffce54",
+  "#48cfad",
+  "#5d9cec",
+  "#ac92ec",
+  "#ff9f43"
+];
+
+function startBalloonGame() {
+
+  stopBalloonGame();
+
+  balloonScore = 0;
+  balloonLevel = 1;
+  balloonSeconds = 30;
+  balloonRunning = true;
+
+  updateBalloonDisplay();
+
+  document.getElementById(
+    "balloonMessage"
+  ).textContent = "Pop the balloons!";
+
+  balloonTimer = setInterval(() => {
+
+    balloonSeconds--;
+
+    updateBalloonDisplay();
+
+    if (balloonSeconds <= 0) {
+      endBalloonGame();
+    }
+
+  }, 1000);
+
+  spawnBalloon();
+
+  balloonSpawner = setInterval(
+    spawnBalloon,
+    1300
+  );
+
+}
+
+function spawnBalloon() {
+
+  if (!balloonRunning) return;
+
+  const area =
+    document.getElementById(
+      "balloonArea"
+    );
+
+  const balloon =
+    document.createElement("button");
+
+  balloon.textContent = "🎈";
+
+  balloon.style.position = "absolute";
+  balloon.style.left =
+    (5 + Math.random() * 80) + "%";
+
+  balloon.style.top =
+    (10 + Math.random() * 65) + "%";
+
+  balloon.style.fontSize =
+    (35 + Math.random() * 15) + "px";
+
+  balloon.style.background = "transparent";
+  balloon.style.border = "none";
+  balloon.style.cursor = "pointer";
+
+  balloon.style.filter =
+    "drop-shadow(0 3px 3px #aaa)";
+
+  balloon.onclick = function() {
+
+    if (!balloonRunning) return;
+
+    balloonScore++;
+
+    balloon.remove();
+
+    if (balloonScore >= balloonLevel * 10) {
+      balloonLevel++;
+    }
+
+    updateBalloonDisplay();
+
   };
-  document.getElementById("message").textContent =
-    "Hello from the " + name + "! ❤️";
-  sounds[name].forEach((frequency, i) => {
-    const oscillator = audio.createOscillator();
-    const volume = audio.createGain();
-    oscillator.frequency.value = frequency;
-    oscillator.type = "sine";
-    volume.gain.setValueAtTime(0.0001, audio.currentTime + i * 0.25);
-    volume.gain.linearRampToValueAtTime(
-      0.12, audio.currentTime + i * 0.25 + 0.03
+
+  balloon.style.animation =
+    "gentleBounce 1s infinite";
+
+  area.appendChild(balloon);
+
+  setTimeout(() => {
+
+    if (balloon.parentNode) {
+      balloon.remove();
+    }
+
+  }, 3500);
+
+}
+
+function updateBalloonDisplay() {
+
+  document.getElementById(
+    "balloonScore"
+  ).textContent = balloonScore;
+
+  document.getElementById(
+    "balloonTime"
+  ).textContent = balloonSeconds;
+
+  document.getElementById(
+    "balloonLevel"
+  ).textContent = balloonLevel;
+
+}
+
+function endBalloonGame() {
+
+  stopBalloonGame();
+
+  document.getElementById(
+    "balloonMessage"
+  ).textContent =
+    "🎉 Amazing! Your score is " +
+    balloonScore + "!";
+
+}
+
+function stopBalloonGame() {
+
+  balloonRunning = false;
+
+  clearInterval(balloonTimer);
+  clearInterval(balloonSpawner);
+
+  balloonTimer = null;
+  balloonSpawner = null;
+
+  const area =
+    document.getElementById(
+      "balloonArea"
     );
-    volume.gain.exponentialRampToValueAtTime(
-      0.0001, audio.currentTime + i * 0.25 + 0.18
+
+  if (area) {
+
+    area.querySelectorAll(
+      "button"
+    ).forEach(item => item.remove());
+
+  }
+
+}
+
+/* =================================
+   COLOUR MATCHING GAME
+================================= */
+
+let colourScore = 0;
+
+const colourNames = [
+  "red",
+  "blue",
+  "yellow",
+  "green"
+];
+
+let correctColour = "red";
+
+function checkColour(answer) {
+
+  const result =
+    document.getElementById(
+      "colourResult"
     );
-    oscillator.connect(volume);
-    volume.connect(audio.destination);
-    oscillator.start(audio.currentTime + i * 0.25);
-    oscillator.stop(audio.currentTime + i * 0.25 + 0.2);
-  });
+
+  if (answer === correctColour) {
+
+    colourScore++;
+
+    result.textContent =
+      "🎉 Correct! Well done!";
+
+    speakGameMessage("Well done!");
+
+  } else {
+
+    result.textContent =
+      "⭐ Try another colour!";
+
+  }
+
+  document.getElementById(
+    "colourScore"
+  ).textContent = colourScore;
+
+  const next =
+    colourNames[
+      Math.floor(
+        Math.random() *
+        colourNames.length
+      )
+    ];
+
+  correctColour = next;
+
+  document.getElementById(
+    "colourQuestion"
+  ).textContent =
+    "Find the " + next.toUpperCase() +
+    " colour!";
+
+}
+
+/* =================================
+   SHAPE EXPLORER
+================================= */
+
+let correctShape = "circle";
+
+const shapes = [
+  "circle",
+  "square",
+  "triangle"
+];
+
+function checkShape(answer) {
+
+  const result =
+    document.getElementById(
+      "shapeResult"
+    );
+
+  if (answer === correctShape) {
+
+    result.textContent =
+      "🌟 Excellent! That's correct!";
+
+    speakGameMessage("Excellent!");
+
+  } else {
+
+    result.textContent =
+      "😊 Good try! Try again!";
+
+  }
+
+  correctShape =
+    shapes[
+      Math.floor(
+        Math.random() *
+        shapes.length
+      )
+    ];
+
+  document.getElementById(
+    "shapeQuestion"
+  ).textContent =
+    "Find the " +
+    correctShape.toUpperCase() + "!";
+
+}
+
+/* =================================
+   GAME VOICE
+================================= */
+
+function speakGameMessage(message) {
+
+  if (!("speechSynthesis" in window)) {
+    return;
+  }
+
+  const voice =
+    new SpeechSynthesisUtterance(message);
+
+  voice.rate = 0.9;
+  voice.pitch = 1.2;
+
+  speechSynthesis.speak(voice);
+
+}
+
+</script>
+
+<!-- END GAMES WORLD -->
+
+<!-- ============================= -->
+<!-- BABYJOY PART 4: LEARNING CENTRE -->
+<!-- ============================= -->
+
+<section id="learning" class="category">
+  <h2>📚 Learning Centre</h2>
+  <p>Let's learn something wonderful!</p>
+
+  <div class="card">
+    <h3>🔤 Learn the Alphabet</h3>
+    <div id="alphabetDisplay">A</div>
+    <button onclick="nextLetter()">Next Letter ➡️</button>
+  </div>
+
+  <div class="card">
+    <h3>🔢 Learn Numbers</h3>
+    <div id="numberDisplay">1</div>
+    <button onclick="nextNumber()">Next Number ➡️</button>
+  </div>
+
+  <div class="card">
+    <h3>🎨 Learn Colours</h3>
+    <div id="colourDisplay"
+      style="background:red;padding:40px;color:white;border-radius:20px;">
+      RED
+    </div>
+    <button onclick="nextColour()">Next Colour 🌈</button>
+  </div>
+
+  <div class="card">
+    <h3>🔺 Learn Shapes</h3>
+    <div id="shapeDisplay"
+      style="font-size:65px;padding:20px;">🔺</div>
+    <button onclick="nextShape()">Next Shape ➡️</button>
+  </div>
+</section>
+
+<script>
+let letterIndex = 0;
+let numberIndex = 0;
+let colourIndex = 0;
+let shapeIndex = 0;
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+const numbers = [
+  "1","2","3","4","5",
+  "6","7","8","9","10"
+];
+
+const colours = [
+  {name:"RED",color:"red"},
+  {name:"BLUE",color:"blue"},
+  {name:"GREEN",color:"green"},
+  {name:"YELLOW",color:"orange"},
+  {name:"PURPLE",color:"purple"},
+  {name:"PINK",color:"hotpink"}
+];
+
+const shapes = ["🔺","🟦","⚪","⭐","❤️","⬟"];
+
+function speakLearning(text) {
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+    const message = new SpeechSynthesisUtterance(text);
+    message.rate = 0.8;
+    speechSynthesis.speak(message);
+  }
+}
+
+function nextLetter() {
+  const letter = letters[letterIndex];
+  document.getElementById("alphabetDisplay").innerText = letter;
+  speakLearning("Letter " + letter);
+  letterIndex = (letterIndex + 1) % letters.length;
+}
+
+function nextNumber() {
+  const number = numbers[numberIndex];
+  document.getElementById("numberDisplay").innerText = number;
+  speakLearning("Number " + number);
+  numberIndex = (numberIndex + 1) % numbers.length;
+}
+
+function nextColour() {
+  const colour = colours[colourIndex];
+
+  const display = document.getElementById("colourDisplay");
+  display.innerText = colour.name;
+  display.style.background = colour.color;
+
+  speakLearning(colour.name);
+  colourIndex = (colourIndex + 1) % colours.length;
+}
+
+function nextShape() {
+  const shape = shapes[shapeIndex];
+
+  document.getElementById("shapeDisplay").innerText = shape;
+  speakLearning("Look at this shape");
+
+  shapeIndex = (shapeIndex + 1) % shapes.length;
 }
 </script>
-</body>
-</html>
 
-<!DOCTYPE html>
-<html>
-<head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BabyJoy - Little Fun World</title>
-  <style>
-    body {
-      margin: 0;
-      text-align: center;
-      font-family: Arial;
-      background: #fff0f7;
-      color: #663399;
-    }
-    header {
-      background: #ff83b8;
-      color: white;
-      padding: 25px;
-      font-size: 28px;
-      font-weight: bold;
-    }
-    .card {
-      background: white;
-      margin: 15px;
-      padding: 25px;
-      border-radius: 20px;
-      font-size: 24px;
-    }
-    button {
-      background: #8b72ee;
-      color: white;
-      border: none;
-      padding: 15px 25px;
-      border-radius: 15px;
-      font-size: 18px;
-    }
-  </style>
-</head>
-<body>
-  <header>🌈 BabyJoy 🌈<br>
-  <small>Little Fun World</small></header>
+<!-- END OF BABYJOY PART 4 -->
+
+<!-- ============================= -->
+<!-- BABYJOY PART 5: BALLOON GAME -->
+<!-- ============================= -->
+
+<section id="balloonGame" class="category">
+  <h2>🎈 Balloon Adventure</h2>
+  <p>Pop the balloons and collect stars!</p>
 
   <div class="card">
-    🐻 Welcome, Little Star!
+    <h3>⭐ Score: <span id="balloonScore">0</span></h3>
+    <h3>🎯 Target: 15 points</h3>
+
+    <p id="gameMessage">Press Start to play!</p>
+
+    <div id="balloonArea"
+      style="background:#e5f5ff;
+      height:300px;
+      border-radius:20px;
+      position:relative;
+      overflow:hidden;">
+    </div>
+
+    <button onclick="startBalloonGame()">
+      🎮 Start Game
+    </button>
+
+    <button onclick="stopBalloonGame()">
+      ⏹ Stop Game
+    </button>
+  </div>
+</section>
+
+<style>
+.balloon {
+  position:absolute;
+  bottom:-70px;
+  width:48px;
+  height:60px;
+  border-radius:50% 50% 45% 45%;
+  cursor:pointer;
+  animation: balloonFloat 5s linear forwards;
+  box-shadow:inset -7px -5px 10px #0002;
+}
+
+.balloon:after {
+  content:"";
+  position:absolute;
+  bottom:-13px;
+  left:23px;
+  width:2px;
+  height:15px;
+  background:#777;
+}
+
+@keyframes balloonFloat {
+  from {
+    bottom:-70px;
+  }
+  to {
+    bottom:340px;
+  }
+}
+</style>
+
+<script>
+let balloonPoints = 0;
+let balloonTimer = null;
+let balloonRunning = false;
+let balloonSpeed = 5000;
+
+function createBalloon() {
+  if (!balloonRunning) return;
+
+  const area = document.getElementById("balloonArea");
+  const balloon = document.createElement("div");
+
+  const colours = [
+    "#ff4d88",
+    "#4d9dff",
+    "#ffd633",
+    "#8c52ff",
+    "#35cc83",
+    "#ff914d"
+  ];
+
+  balloon.className = "balloon";
+  balloon.style.background =
+    colours[Math.floor(Math.random() * colours.length)];
+
+  balloon.style.left =
+    Math.random() * (area.clientWidth - 55) + "px";
+
+  balloon.style.animationDuration =
+    balloonSpeed / 1000 + "s";
+
+  balloon.onclick = function() {
+    if (!balloonRunning) return;
+
+    balloonPoints++;
+    document.getElementById("balloonScore").innerText =
+      balloonPoints;
+
+    balloon.remove();
+
+    if (balloonPoints >= 15) {
+      finishBalloonGame();
+    } else if (balloonPoints % 5 === 0) {
+      balloonSpeed = Math.max(2500, balloonSpeed - 300);
+    }
+  };
+
+  area.appendChild(balloon);
+
+  setTimeout(() => balloon.remove(), balloonSpeed + 500);
+}
+
+function startBalloonGame() {
+  stopBalloonGame();
+
+  balloonPoints = 0;
+  balloonSpeed = 5000;
+  balloonRunning = true;
+
+  document.getElementById("balloonScore").innerText = "0";
+  document.getElementById("gameMessage").innerText =
+    "Pop 15 balloons! 🎈";
+
+  document.getElementById("balloonArea").innerHTML = "";
+
+  balloonTimer = setInterval(createBalloon, 900);
+}
+
+function finishBalloonGame() {
+  balloonRunning = false;
+  clearInterval(balloonTimer);
+
+  document.getElementById("gameMessage").innerText =
+    "🏆 Amazing! You won!";
+
+  document.getElementById("balloonArea").innerHTML = "";
+}
+
+function stopBalloonGame() {
+  balloonRunning = false;
+  clearInterval(balloonTimer);
+
+  const area = document.getElementById("balloonArea");
+  if (area) area.innerHTML = "";
+
+  const message = document.getElementById("gameMessage");
+  if (message) message.innerText = "Game stopped.";
+}
+</script>
+
+<!-- END OF BABYJOY PART 5 -->
+
+<!-- ============================= -->
+<!-- BABYJOY PART 6: MUSIC CENTRE -->
+<!-- ============================= -->
+
+<section id="music" class="category">
+  <h2>🎵 BabyJoy Music World</h2>
+  <p>Let's enjoy beautiful music!</p>
+
+  <div class="card">
+    <h3>🎶 Happy Music</h3>
+    <p>Enjoy a cheerful little melody.</p>
+    <button onclick="playBabyMusic()">
+      ▶ Play Happy Music
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>🌙 Sleep Time</h3>
+    <p>Relax with a gentle bedtime melody.</p>
+    <button onclick="playBabyLullaby()">
+      🌙 Play Lullaby
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>🔊 Volume Control</h3>
+    <input
+      type="range"
+      id="babyVolume"
+      min="0"
+      max="100"
+      value="70"
+      oninput="changeBabyVolume(this.value)"
+    >
+    <p id="babyVolumeText">Volume: 70%</p>
+
+    <button onclick="stopBabyMusic()">
+      ⏹ Stop Music
+    </button>
+  </div>
+
+  <p id="musicStatus">Music is ready! 🎼</p>
+</section>
+
+<script>
+let babyAudio = null;
+let babyVolume = 0.7;
+let babyMusicTimer = null;
+
+const happyNotes = [
+  261.63,293.66,329.63,392,
+  329.63,293.66,261.63,392
+];
+
+const lullabyNotes = [
+  392,349.23,329.63,293.66,
+  261.63,293.66,329.63,261.63
+];
+
+function stopBabyMusic() {
+  if (babyAudio) {
+    babyAudio.oscillators.forEach(o => {
+      try { o.stop(); } catch(e) {}
+    });
+    babyAudio.context.close();
+    babyAudio = null;
+  }
+
+  clearTimeout(babyMusicTimer);
+
+  document.getElementById("musicStatus").innerText =
+    "Music stopped. 🔇";
+}
+
+function changeBabyVolume(value) {
+  babyVolume = value / 100;
+
+  document.getElementById("babyVolumeText").innerText =
+    "Volume: " + value + "%";
+}
+
+function playBabyMusic() {
+  startBabyMelody(happyNotes, 0.35, "Happy music is playing! 🎵");
+}
+
+function playBabyLullaby() {
+  startBabyMelody(lullabyNotes, 0.75, "Sweet dreams! 🌙");
+}
+
+function startBabyMelody(notes, duration, message) {
+  stopBabyMusic();
+
+  const AudioContext =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContext) {
+    document.getElementById("musicStatus").innerText =
+      "Audio is not supported on this browser.";
+    return;
+  }
+
+  const context = new AudioContext();
+
+  babyAudio = {
+    context: context,
+    oscillators: []
+  };
+
+  document.getElementById("musicStatus").innerText = message;
+
+  let index = 0;
+
+  function playNote() {
+    if (!babyAudio || index >= notes.length) {
+      if (babyAudio) {
+        babyAudio.context.close();
+        babyAudio = null;
+      }
+      document.getElementById("musicStatus").innerText =
+        "Melody finished! 🎶";
+      return;
+    }
+
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = notes[index];
+
+    gain.gain.setValueAtTime(
+      babyVolume * 0.12,
+      context.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      context.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+
+    oscillator.start();
+    oscillator.stop(context.currentTime + duration);
+
+    babyAudio.oscillators.push(oscillator);
+
+    index++;
+
+    babyMusicTimer = setTimeout(
+      playNote,
+      duration * 1000 + 100
+    );
+  }
+
+  context.resume().then(playNote);
+}
+</script>
+
+<!-- END OF BABYJOY PART 6 -->
+
+<!-- ============================= -->
+<!-- BABYJOY PART 7: ANIMAL KINGDOM -->
+<!-- ============================= -->
+
+<section id="animals" class="category">
+  <h2>🦁 Animal Kingdom</h2>
+  <p>Meet our lovely animal friends!</p>
+
+  <div class="card">
+    <h3 id="animalName">Choose an Animal!</h3>
+
+    <div id="animalPicture"
+      style="font-size:110px;padding:20px;">
+      🐾
+    </div>
+
+    <p id="animalDescription">
+      Tap an animal below to meet it!
+    </p>
+
+    <div id="animalButtons"
+      style="display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;">
+
+      <button onclick="showAnimal(0)">🐶 Dog</button>
+      <button onclick="showAnimal(1)">🐱 Cat</button>
+      <button onclick="showAnimal(2)">🦁 Lion</button>
+      <button onclick="showAnimal(3)">🐘 Elephant</button>
+      <button onclick="showAnimal(4)">🐮 Cow</button>
+      <button onclick="showAnimal(5)">🐵 Monkey</button>
+      <button onclick="showAnimal(6)">🐸 Frog</button>
+      <button onclick="showAnimal(7)">🐔 Chicken</button>
+      <button onclick="showAnimal(8)">🐑 Sheep</button>
+      <button onclick="showAnimal(9)">🦆 Duck</button>
+
+    </div>
+
+    <button onclick="repeatAnimalSound()">
+      🔊 Repeat Animal Sound
+    </button>
+
+    <button onclick="stopAnimalSound()">
+      🔇 Stop Sound
+    </button>
+  </div>
+</section>
+
+<script>
+const babyAnimals = [
+  {
+    name:"Dog",
+    picture:"🐶",
+    sound:"Woof! Woof!",
+    description:"Dogs are friendly animals."
+  },
+  {
+    name:"Cat",
+    picture:"🐱",
+    sound:"Meow! Meow!",
+    description:"Cats love to play."
+  },
+  {
+    name:"Lion",
+    picture:"🦁",
+    sound:"Roar! Roar!",
+    description:"The lion is called the king of the jungle."
+  },
+  {
+    name:"Elephant",
+    picture:"🐘",
+    sound:"Pawoo!",
+    description:"Elephants have long trunks."
+  },
+  {
+    name:"Cow",
+    picture:"🐮",
+    sound:"Moo! Moo!",
+    description:"Cows give us milk."
+  },
+  {
+    name:"Monkey",
+    picture:"🐵",
+    sound:"Ooh ooh ah ah!",
+    description:"Monkeys love climbing trees."
+  },
+  {
+    name:"Frog",
+    picture:"🐸",
+    sound:"Ribbit! Ribbit!",
+    description:"Frogs can jump and swim."
+  },
+  {
+    name:"Chicken",
+    picture:"🐔",
+    sound:"Cluck! Cluck!",
+    description:"Chickens lay eggs."
+  },
+  {
+    name:"Sheep",
+    picture:"🐑",
+    sound:"Baa! Baa!",
+    description:"Sheep have soft wool."
+  },
+  {
+    name:"Duck",
+    picture:"🦆",
+    sound:"Quack! Quack!",
+    description:"Ducks enjoy swimming."
+  }
+];
+
+let selectedAnimal = null;
+
+function showAnimal(index) {
+  const animal = babyAnimals[index];
+
+  selectedAnimal = animal;
+
+  document.getElementById("animalName").innerText =
+    animal.name;
+
+  document.getElementById("animalPicture").innerText =
+    animal.picture;
+
+  document.getElementById("animalDescription").innerText =
+    animal.description;
+
+  repeatAnimalSound();
+}
+
+function repeatAnimalSound() {
+  if (!selectedAnimal) return;
+
+  stopAnimalSound();
+
+  const speech = new SpeechSynthesisUtterance(
+    selectedAnimal.name + ". " + selectedAnimal.sound
+  );
+
+  speech.rate = 0.8;
+  speech.pitch = 1.1;
+
+  window.speechSynthesis.speak(speech);
+}
+
+function stopAnimalSound() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+</script>
+
+<!-- END OF BABYJOY PART 7 -->
+
+<!-- ============================= -->
+<!-- BABYJOY PART 8: DIGITAL TOY BOX -->
+<!-- ============================= -->
+
+<section id="toybox" class="category">
+  <h2>🧸 My Magic Toy Box</h2>
+  <p>Choose a toy and have fun!</p>
+
+  <div class="card">
+    <h3>🫧 Bubble Pop</h3>
+    <p>Tap the bubbles to pop them!</p>
+
+    <div id="bubbleArea"
+      style="background:#e4f5ff;
+      min-height:200px;
+      border-radius:20px;
+      padding:10px;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:12px;">
+    </div>
+
+    <p>Bubbles popped: <span id="bubbleScore">0</span></p>
+
+    <button onclick="createBubbles()">
+      🫧 Make Bubbles
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>⭐ Star Collector</h3>
+    <div style="font-size:65px;" id="magicStar">⭐</div>
+
+    <p>Stars collected:
+      <span id="starScore">0</span>
+    </p>
+
+    <button onclick="collectStar()">
+      ✨ Collect Star
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>🎨 Magic Colours</h3>
+
+    <div id="magicColour"
+      style="height:120px;
+      border-radius:20px;
+      background:#ff83b8;">
+    </div>
+
+    <button onclick="changeMagicColour()">
+      🌈 Change Colour
+    </button>
+  </div>
+
+</section>
+
+<script>
+let bubblesPopped = 0;
+let starsCollected = 0;
+
+function createBubbles() {
+  const area = document.getElementById("bubbleArea");
+
+  area.innerHTML = "";
+
+  const bubbles = ["🫧","🔵","🟣","🟡","🟢","🩷"];
+
+  bubbles.forEach(function(item) {
+    const bubble = document.createElement("button");
+
+    bubble.innerText = item;
+    bubble.style.fontSize = "35px";
+    bubble.style.background = "white";
+    bubble.style.borderRadius = "50%";
+    bubble.style.padding = "10px";
+    bubble.style.border = "2px solid #a5dfff";
+
+    bubble.onclick = function() {
+      bubblesPopped++;
+
+      document.getElementById("bubbleScore").innerText =
+        bubblesPopped;
+
+      bubble.innerText = "✨";
+      bubble.disabled = true;
+    };
+
+    area.appendChild(bubble);
+  });
+}
+
+function collectStar() {
+  starsCollected++;
+
+  document.getElementById("starScore").innerText =
+    starsCollected;
+
+  document.getElementById("magicStar").innerText =
+    "🌟";
+
+  setTimeout(function() {
+    document.getElementById("magicStar").innerText =
+      "⭐";
+  }, 400);
+}
+
+const magicColours = [
+  "#ff83b8",
+  "#8b72ee",
+  "#4dc9ff",
+  "#72d98b",
+  "#ffd166",
+  "#ff914d"
+];
+
+let magicColourIndex = 0;
+
+function changeMagicColour() {
+  magicColourIndex++;
+
+  if (magicColourIndex >= magicColours.length) {
+    magicColourIndex = 0;
+  }
+
+  document.getElementById("magicColour").style.background =
+    magicColours[magicColourIndex];
+}
+</script>
+
+<!-- END OF BABYJOY PART 8 -->
+
+<!-- ============================= -->
+<!-- BABYJOY PART 9: SETTINGS CENTRE -->
+<!-- ============================= -->
+
+<section id="settings" class="category">
+
+  <h2>⚙️ BabyJoy Settings</h2>
+  <p>Make BabyJoy comfortable and fun!</p>
+
+  <div class="card">
+    <h3>🔊 Sound Settings</h3>
+
+    <label for="mainVolume">Main Volume</label>
+
+    <input
+      type="range"
+      id="mainVolume"
+      min="0"
+      max="100"
+      value="70"
+      oninput="updateMainVolume(this.value)"
+      style="width:90%;">
+
+    <p id="mainVolumeText">Volume: 70%</p>
+
+    <button onclick="toggleBabySound()">
+      🔇 Mute / Unmute
+    </button>
+
+    <p id="soundStatus">Sound enabled</p>
+  </div>
+
+  <div class="card">
+    <h3>🎨 Display Settings</h3>
+
+    <button onclick="changeBabyTheme('#fff0f7')">
+      🌸 Pink Theme
+    </button>
+
+    <button onclick="changeBabyTheme('#e8f7ff')">
+      💙 Blue Theme
+    </button>
+
+    <button onclick="changeBabyTheme('#edffeb')">
+      💚 Green Theme
+    </button>
+
+    <button onclick="changeBabyTheme('#fff8df')">
+      💛 Yellow Theme
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>👨‍👩‍👧 Parent Centre</h3>
+
+    <p>
+      Welcome to BabyJoy – Little Fun World!
+    </p>
+
+    <p>
+      BabyJoy provides playful activities
+      for little learners.
+    </p>
+
+    <button onclick="showParentInfo()">
+      ℹ️ About BabyJoy
+    </button>
+
+    <p id="parentInformation"></p>
+  </div>
+
+  <div class="card">
+    <h3>🔄 Reset Game Scores</h3>
+
+    <button onclick="resetBabyScores()">
+      Reset Scores
+    </button>
+
+    <p id="resetMessage"></p>
+  </div>
+
+</section>
+
+<script>
+let babyMuted = false;
+let mainBabyVolume = 70;
+
+function updateMainVolume(value) {
+  mainBabyVolume = Number(value);
+
+  document.getElementById("mainVolumeText").innerText =
+    "Volume: " + value + "%";
+
+  changeBabyVolume(value);
+}
+
+function toggleBabySound() {
+  babyMuted = !babyMuted;
+
+  document.getElementById("soundStatus").innerText =
+    babyMuted ? "Sound muted 🔇" : "Sound enabled 🔊";
+
+  if (babyMuted) {
+    stopBabyMusic();
+    stopAnimalSound();
+  }
+}
+
+function changeBabyTheme(colour) {
+  document.body.style.background = colour;
+}
+
+function showParentInfo() {
+  document.getElementById("parentInformation").innerText =
+    "BabyJoy – Little Fun World. Play, Learn, Discover and Dream! " +
+    "Parents should supervise young children while using the app.";
+}
+
+function resetBabyScores() {
+  if (!confirm("Reset all game scores?")) return;
+
+  bubblesPopped = 0;
+  starsCollected = 0;
+  balloonPoints = 0;
+
+  document.getElementById("bubbleScore").innerText = "0";
+  document.getElementById("starScore").innerText = "0";
+  document.getElementById("balloonScore").innerText = "0";
+
+  stopBalloonGame();
+
+  document.getElementById("resetMessage").innerText =
+    "Scores have been reset! 🌈";
+}
+</script>
+
+<!-- END OF BABYJOY PART 9 -->
+
+<!-- ============================= -->
+<!-- BABYJOY PART 10: HOME & NAVIGATION -->
+<!-- ============================= -->
+
+<header id="babyHeader">
+  <h1>🌈 BabyJoy 🌈</h1>
+  <p>Little Fun World</p>
+  <p>Play • Learn • Discover • Dream</p>
+</header>
+
+<nav id="babyNavigation">
+  <button onclick="showBabyPage('home')">🏠 Home</button>
+  <button onclick="showBabyPage('learning')">📚 Learn</button>
+  <button onclick="showBabyPage('balloonGame')">🎈 Games</button>
+  <button onclick="showBabyPage('music')">🎵 Music</button>
+  <button onclick="showBabyPage('animals')">🦁 Animals</button>
+  <button onclick="showBabyPage('toybox')">🧸 Toys</button>
+  <button onclick="showBabyPage('settings')">⚙️ Settings</button>
+</nav>
+
+<section id="home" class="category">
+
+  <div class="card">
+    <h2>⭐ Welcome, Little Star!</h2>
+
     <p>Let's play and learn!</p>
+
+    <div style="font-size:75px;">
+      🧸 🎈 🦁 🌈
+    </div>
+
+    <p>
+      Welcome to BabyJoy, a magical world
+      full of fun, music and discovery.
+    </p>
   </div>
 
+  <h2>✨ Explore BabyJoy</h2>
+
   <div class="card">
-    🐶 Animal Fun
-    <p>🐱 🐮 🐸 🐵</p>
-    <button onclick="alert('Hello little star!')">
-      Play
+    <h3>📚 Learning World</h3>
+    <p>Discover letters, numbers and colours.</p>
+    <button onclick="showBabyPage('learning')">
+      Start Learning
     </button>
   </div>
 
   <div class="card">
-    🫧 Bubble Fun
-    <p>Pop and play!</p>
-    <button onclick="alert('Pop! Pop! Pop!')">
-      Start
+    <h3>🎈 Game World</h3>
+    <p>Enjoy the exciting balloon adventure.</p>
+    <button onclick="showBabyPage('balloonGame')">
+      Play Games
     </button>
   </div>
 
   <div class="card">
-    ⭐ Have fun with BabyJoy! ⭐
+    <h3>🎵 Music World</h3>
+    <p>Listen to cheerful melodies and lullabies.</p>
+    <button onclick="showBabyPage('music')">
+      Listen to Music
+    </button>
   </div>
-</body>
-</html>
+
+  <div class="card">
+    <h3>🦁 Animal World</h3>
+    <p>Meet amazing animal friends.</p>
+    <button onclick="showBabyPage('animals')">
+      Meet Animals
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>🧸 Toy Box</h3>
+    <p>Play with magical digital toys.</p>
+    <button onclick="showBabyPage('toybox')">
+      Open Toy Box
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>⚙️ Parent Settings</h3>
+    <p>Manage your BabyJoy experience.</p>
+    <button onclick="showBabyPage('settings')">
+      Open Settings
+    </button>
+  </div>
+
+</section>
+
+<style>
+#babyHeader {
+  background: linear-gradient(135deg,#ff83b8,#8b72ee);
+  color: white;
+  text-align: center;
+  padding: 22px 10px;
+  border-radius: 0 0 25px 25px;
+}
+
+#babyHeader h1 {
+  font-size: 32px;
+  margin: 5px;
+}
+
+#babyNavigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+#babyNavigation button {
+  padding: 10px 12px;
+  font-size: 14px;
+  border: none;
+  border-radius: 15px;
+  background: #8b72ee;
+  color: white;
+  cursor: pointer;
+}
+
+.category {
+  display: none;
+  padding: 15px;
+}
+
+#home {
+  display: block;
+}
+
+.category .card {
+  background: white;
+  margin: 15px 0;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 3px 10px #0001;
+}
+
+.category button {
+  background: #ff83b8;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  margin: 5px;
+  border-radius: 15px;
+  font-size: 15px;
+}
+
+#home {
+  text-align: center;
+}
+</style>
+
+<script>
+function showBabyPage(pageId) {
+
+  const pages = [
+    "home",
+    "learning",
+    "balloonGame",
+    "music",
+    "animals",
+    "toybox",
+    "settings"
+  ];
+
+  pages.forEach(function(id) {
+    const page = document.getElementById(id);
+
+    if (page) {
+      page.style.display = "none";
+    }
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  if (selectedPage) {
+    selectedPage.style.display = "block";
+    window.scrollTo(0, 0);
+  }
+}
+</script>
+
+<footer style="
+  background:#ff83b8;
+  color:white;
+  text-align:center;
+  padding:20px;
+  border-radius:20px;
+  margin-top:20px;">
+
+  <h3>🌈 BabyJoy – Little Fun World 🌈</h3>
+
+  <p>Play • Learn • Discover • Dream</p>
+
+  <p>Made with creativity and care ❤️</p>
+
+</footer>
+
+<!-- END OF BABYJOY PART 10 -->
+
+<!-- ================================= -->
+<!-- BABYJOY PART 11 -->
+<!-- FINAL SYSTEM INTEGRATION -->
+<!-- ================================= -->
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.baby-page {
+  width: 100%;
+  min-height: 70vh;
+}
+
+.baby-card {
+  background: white;
+  border-radius: 20px;
+  padding: 18px;
+  margin: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+@media screen and (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+
+  button {
+    min-height: 44px;
+    max-width: 100%;
+  }
+
+  .baby-card {
+    margin: 8px;
+    padding: 14px;
+  }
+}
+</style>
+
+<script>
+/* BABYJOY SYSTEM INTEGRATION */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  console.log("🌈 BabyJoy is starting!");
+
+  // Set safe volume
+  const babyVolume = 0.7;
+
+  document.querySelectorAll("audio").forEach(function(audio) {
+    audio.volume = babyVolume;
+
+    audio.addEventListener("error", function() {
+      console.log("Audio file could not be loaded.");
+    });
+  });
+
+  // Prevent buttons from accidentally submitting forms
+  document.querySelectorAll("button").forEach(function(button) {
+    if (!button.hasAttribute("type")) {
+      button.type = "button";
+    }
+  });
+
+  // Mobile screen support
+  document.documentElement.style.webkitTapHighlightColor =
+    "transparent";
+
+  // Start on the home page
+  if (typeof showBabyPage === "function") {
+    showBabyPage("home");
+  }
+
+  console.log("⭐ BabyJoy integration complete!");
+
+});
+
+
+/* GLOBAL SOUND CONTROL */
+
+function babyJoyStopAllSounds() {
+
+  document.querySelectorAll("audio").forEach(function(audio) {
+    audio.pause();
+    audio.currentTime = 0;
+  });
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+}
+
+
+/* GLOBAL VOLUME CONTROL */
+
+function babyJoySetVolume(value) {
+
+  const volume = Math.max(0, Math.min(1, value));
+
+  document.querySelectorAll("audio").forEach(function(audio) {
+    audio.volume = volume;
+  });
+
+  console.log("BabyJoy volume:", volume);
+
+}
+
+
+/* RETURN HOME */
+
+function babyJoyHome() {
+
+  if (typeof babyJoyStopAllSounds === "function") {
+    babyJoyStopAllSounds();
+  }
+
+  if (typeof showBabyPage === "function") {
+    showBabyPage("home");
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+/* FINAL SYSTEM MESSAGE */
+
+console.log(
+  "🌈 BABYJOY LITTLE FUN WORLD READY 🌈"
+);
+
+</script>
+
+<!-- END OF BABYJOY PART 11 -->
+
+<!-- ================================= -->
+<!-- BABYJOY PART 12 -->
+<!-- ADVANCED LEARNING SYSTEM -->
+<!-- ================================= -->
+
+<section id="babyjoyAdvanced"
+style="padding:20px;text-align:center;background:#fff0f7;">
+
+<h2>🌟 BabyJoy Learning Centre 🌟</h2>
+<p>Play, discover and learn every day!</p>
+
+<div class="baby-card">
+<h2>⭐ Star Rewards</h2>
+<p id="babyStars">Stars collected: 0 ⭐</p>
+</div>
+
+<div class="baby-card">
+<h2>🎨 Learn Colours</h2>
+<div id="babyColours">
+<button onclick="babyColour('Red','#ff3333')">🔴 Red</button>
+<button onclick="babyColour('Blue','#3399ff')">🔵 Blue</button>
+<button onclick="babyColour('Yellow','#ffcc00')">🟡 Yellow</button>
+<button onclick="babyColour('Green','#33cc66')">🟢 Green</button>
+<button onclick="babyColour('Purple','#9933cc')">🟣 Purple</button>
+</div>
+<div id="babyColourDisplay"
+style="margin:15px;padding:30px;border-radius:15px;background:white;">
+Choose a colour!
+</div>
+</div>
+
+<div class="baby-card">
+<h2>🔢 Learn Numbers</h2>
+<div id="babyNumbers">
+<button onclick="babyNumber(1)">1</button>
+<button onclick="babyNumber(2)">2</button>
+<button onclick="babyNumber(3)">3</button>
+<button onclick="babyNumber(4)">4</button>
+<button onclick="babyNumber(5)">5</button>
+<button onclick="babyNumber(6)">6</button>
+<button onclick="babyNumber(7)">7</button>
+<button onclick="babyNumber(8)">8</button>
+<button onclick="babyNumber(9)">9</button>
+<button onclick="babyNumber(10)">10</button>
+</div>
+<p id="babyNumberDisplay">Tap a number!</p>
+</div>
+
+<div class="baby-card">
+<h2>🔤 Alphabet Learning</h2>
+<div id="babyAlphabet">
+</div>
+<p id="babyLetterDisplay">Choose a letter!</p>
+</div>
+
+<div class="baby-card">
+<h2>🧠 Memory Challenge</h2>
+<p>Remember this number:</p>
+<h1 id="babyMemoryNumber">⭐</h1>
+<button onclick="babyMemoryStart()">Start Challenge</button>
+<button onclick="babyMemoryAnswer()">I Remember!</button>
+<p id="babyMemoryResult"></p>
+</div>
+
+</section>
+
+<script>
+/* BABYJOY PART 12 ENGINE */
+
+let babyJoyStars = 0;
+let babyMemoryValue = null;
+
+function babyAddStar() {
+  babyJoyStars++;
+  document.getElementById("babyStars").textContent =
+    "Stars collected: " + babyJoyStars + " ⭐";
+
+  try {
+    localStorage.setItem("babyJoyStars", babyJoyStars);
+  } catch(e) {}
+}
+
+function babyColour(name, colour) {
+  const display = document.getElementById(
+    "babyColourDisplay"
+  );
+
+  display.style.background = colour;
+  display.style.color = "#ffffff";
+  display.textContent = "Beautiful " + name + "! 🌈";
+
+  babyAddStar();
+}
+
+function babyNumber(number) {
+  const display = document.getElementById(
+    "babyNumberDisplay"
+  );
+
+  display.textContent =
+    number + " " + "⭐".repeat(number);
+
+  babyAddStar();
+}
+
+const babyLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+babyLetters.split("").forEach(function(letter) {
+  const button = document.createElement("button");
+
+  button.textContent = letter;
+  button.style.margin = "4px";
+  button.style.padding = "10px";
+
+  button.onclick = function() {
+    babyLetterDisplay(letter);
+  };
+
+  document.getElementById("babyAlphabet")
+    .appendChild(button);
+});
+
+function babyLetterDisplay(letter) {
+  document.getElementById(
+    "babyLetterDisplay"
+  ).textContent = "Letter " + letter + " ⭐";
+
+  babyAddStar();
+}
+
+function babyMemoryStart() {
+  babyMemoryValue = Math.floor(Math.random() * 5) + 1;
+
+  document.getElementById(
+    "babyMemoryNumber"
+  ).textContent = babyMemoryValue;
+
+  document.getElementById(
+    "babyMemoryResult"
+  ).textContent = "Look carefully!";
+}
+
+function babyMemoryAnswer() {
+  if (babyMemoryValue === null) {
+    document.getElementById(
+      "babyMemoryResult"
+    ).textContent = "Start the challenge first!";
+    return;
+  }
+
+  document.getElementById(
+    "babyMemoryResult"
+  ).textContent =
+    "Well done for trying! ⭐";
+
+  babyAddStar();
+  babyMemoryValue = null;
+}
+
+try {
+  const savedStars = localStorage.getItem("babyJoyStars");
+
+  if (savedStars !== null) {
+    babyJoyStars = Number(savedStars) || 0;
+
+    document.getElementById(
+      "babyStars"
+    ).textContent =
+      "Stars collected: " + babyJoyStars + " ⭐";
+  }
+} catch(e) {}
+
+</script>
+
+<!-- END OF BABYJOY PART 12 -->
+
+<!-- ================================= -->
+<!-- BABYJOY PART 13 -->
+<!-- INTERACTIVE GAMES -->
+<!-- ================================= -->
+
+<section id="babyjoyGames"
+style="background:#eaf7ff;padding:20px;text-align:center;">
+
+<h1>🎮 BabyJoy Adventure Zone</h1>
+<p>Let's play and discover!</p>
+
+<!-- BALLOON GAME -->
+
+<div class="baby-card">
+<h2>🎈 Balloon Pop Adventure</h2>
+<p>Tap the balloons to collect stars!</p>
+
+<div id="balloonArea"
+style="background:#dff4ff;padding:20px;
+border-radius:20px;min-height:180px;">
+
+<button onclick="babyPopBalloon(this)"
+style="font-size:45px;background:none;border:0;">
+🎈
+</button>
+
+<button onclick="babyPopBalloon(this)"
+style="font-size:45px;background:none;border:0;">
+🎈
+</button>
+
+<button onclick="babyPopBalloon(this)"
+style="font-size:45px;background:none;border:0;">
+🎈
+</button>
+
+<button onclick="babyPopBalloon(this)"
+style="font-size:45px;background:none;border:0;">
+🎈
+</button>
+
+</div>
+
+<p id="balloonScore">Balloons popped: 0</p>
+<button onclick="babyResetBalloons()">Restart Game</button>
+</div>
+
+<!-- SHAPE GAME -->
+
+<div class="baby-card">
+<h2>🧩 Shape Learning</h2>
+<p>Choose your favourite shape!</p>
+
+<button onclick="babyShape('Circle','🔴')">🔴</button>
+<button onclick="babyShape('Square','🟦')">🟦</button>
+<button onclick="babyShape('Triangle','🔺')">🔺</button>
+<button onclick="babyShape('Star','⭐')">⭐</button>
+
+<h1 id="shapeDisplay">🌟</h1>
+<p id="shapeText">Tap a shape!</p>
+</div>
+
+<!-- ANIMAL GUESSING -->
+
+<div class="baby-card">
+<h2>🐾 Guess the Animal</h2>
+
+<h1 id="animalQuestion">🐶</h1>
+
+<p>Which animal is this?</p>
+
+<button onclick="babyGuessAnimal('Dog')">Dog 🐶</button>
+<button onclick="babyGuessAnimal('Cat')">Cat 🐱</button>
+<button onclick="babyGuessAnimal('Lion')">Lion 🦁</button>
+
+<p id="animalAnswer"></p>
+</div>
+
+</section>
+
+<script>
+
+/* BALLOON GAME */
+
+let babyBalloonScore = 0;
+
+function babyPopBalloon(balloon) {
+
+  if (balloon.dataset.popped === "yes") return;
+
+  balloon.dataset.popped = "yes";
+  balloon.textContent = "✨";
+  babyBalloonScore++;
+
+  document.getElementById(
+    "balloonScore"
+  ).textContent =
+    "Balloons popped: " + babyBalloonScore;
+
+  if (typeof babyAddStar === "function") {
+    babyAddStar();
+  }
+
+  if (babyBalloonScore >= 4) {
+    document.getElementById(
+      "balloonScore"
+    ).textContent =
+      "Amazing! You collected all balloons! 🏆";
+  }
+}
+
+function babyResetBalloons() {
+
+  babyBalloonScore = 0;
+
+  document.getElementById(
+    "balloonScore"
+  ).textContent = "Balloons popped: 0";
+
+  document.querySelectorAll(
+    "#balloonArea button"
+  ).forEach(function(balloon) {
+
+    balloon.textContent = "🎈";
+    balloon.dataset.popped = "no";
+
+  });
+
+}
+
+/* SHAPE LEARNING */
+
+function babyShape(name, emoji) {
+
+  document.getElementById(
+    "shapeDisplay"
+  ).textContent = emoji;
+
+  document.getElementById(
+    "shapeText"
+  ).textContent = "This is a " + name + "!";
+
+  if (typeof babyAddStar === "function") {
+    babyAddStar();
+  }
+
+}
+
+/* ANIMAL GUESSING */
+
+const babyAnimalQuestions = [
+  {name:"Dog", emoji:"🐶"},
+  {name:"Cat", emoji:"🐱"},
+  {name:"Lion", emoji:"🦁"}
+];
+
+let babyCurrentAnimal = "Dog";
+
+function babyNewAnimal() {
+
+  const random = Math.floor(
+    Math.random() * babyAnimalQuestions.length
+  );
+
+  babyCurrentAnimal =
+    babyAnimalQuestions[random].name;
+
+  document.getElementById(
+    "animalQuestion"
+  ).textContent =
+    babyAnimalQuestions[random].emoji;
+
+}
+
+function babyGuessAnimal(answer) {
+
+  const result = document.getElementById(
+    "animalAnswer"
+  );
+
+  if (answer === babyCurrentAnimal) {
+
+    result.textContent = "Correct! Wonderful! ⭐";
+
+    if (typeof babyAddStar === "function") {
+      babyAddStar();
+    }
+
+    setTimeout(babyNewAnimal, 1200);
+
+  } else {
+
+    result.textContent =
+      "Good try! Have another go! 🌈";
+
+  }
+
+}
+
+babyNewAnimal();
+
+</script>
+
+<!-- END OF BABYJOY PART 13 -->
+
+<!-- ================================= -->
+<!-- BABYJOY PART 14 -->
+<!-- ANIMATION AND SOUND SYSTEM -->
+<!-- ================================= -->
+
+<style>
+.bj-animation {
+  animation: bjFloat 3s ease-in-out infinite;
+}
+
+@keyframes bjFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.bj-glow {
+  animation: bjGlow 2s infinite alternate;
+}
+
+@keyframes bjGlow {
+  from {
+    box-shadow: 0 0 5px #ff83b8;
+  }
+  to {
+    box-shadow: 0 0 20px #8b72ee;
+  }
+}
+
+#babySleepMode {
+  background: #202044;
+  color: white;
+  padding: 25px;
+  border-radius: 20px;
+}
+
+.bj-control {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 15px;
+  margin: 5px;
+  background: #8b72ee;
+  color: white;
+  font-size: 17px;
+}
+</style>
+
+<section id="babyjoyExperience"
+style="padding:20px;background:#fff0f7;text-align:center;">
+
+<h1 class="bj-animation">✨ BabyJoy Magic World ✨</h1>
+
+<div class="baby-card bj-glow">
+<h2>🫧 Magic Bubbles</h2>
+<div id="babyMagicBubbles"
+style="font-size:35px;">
+🫧 🌈 🫧 ⭐ 🫧
+</div>
+<button class="bj-control"
+onclick="babyCreateBubbles()">
+Create Magic!
+</button>
+</div>
+
+<div class="baby-card">
+<h2>🔊 Talking Animals</h2>
+
+<button class="bj-control"
+onclick="babyTalkAnimal('Dog')">
+🐶 Dog
+</button>
+
+<button class="bj-control"
+onclick="babyTalkAnimal('Cat')">
+🐱 Cat
+</button>
+
+<button class="bj-control"
+onclick="babyTalkAnimal('Lion')">
+🦁 Lion
+</button>
+
+<button class="bj-control"
+onclick="babyTalkAnimal('Elephant')">
+🐘 Elephant
+</button>
+
+</div>
+
+<div class="baby-card">
+<h2>🎵 Sound Controls</h2>
+
+<button class="bj-control"
+onclick="babyJoyStopAllSounds()">
+🔇 Stop Sounds
+</button>
+
+<label for="babySoundVolume">
+Volume
+</label>
+
+<input
+id="babySoundVolume"
+type="range"
+min="0"
+max="100"
+value="70"
+oninput="babyJoySetVolume(this.value/100)"
+style="width:90%;">
+
+<p id="babyVolumeLabel">70%</p>
+</div>
+
+<div class="baby-card" id="babySleepMode">
+<h2>🌙 Sleep Time</h2>
+<p>Relax and enjoy a peaceful bedtime atmosphere.</p>
+
+<div style="font-size:55px;">
+🌙 ⭐ ☁️
+</div>
+
+<button class="bj-control"
+onclick="babyStartSleep()">
+Start Sleep Mode
+</button>
+
+<button class="bj-control"
+onclick="babyStopSleep()">
+Stop Sleep Mode
+</button>
+
+<p id="babySleepMessage">
+Sweet dreams!
+</p>
+</div>
+
+</section>
+
+<script>
+
+/* MAGIC BUBBLES */
+
+function babyCreateBubbles() {
+
+  const area = document.getElementById(
+    "babyMagicBubbles"
+  );
+
+  const bubbles = [
+    "🫧","🌈","⭐","💖","✨","🌸","🎈"
+  ];
+
+  area.textContent = "";
+
+  for (let i = 0; i < 12; i++) {
+
+    const bubble = document.createElement("span");
+
+    bubble.textContent =
+      bubbles[Math.floor(Math.random() * bubbles.length)];
+
+    bubble.style.display = "inline-block";
+    bubble.style.margin = "5px";
+    bubble.className = "bj-animation";
+
+    area.appendChild(bubble);
+  }
+}
+
+
+/* TALKING ANIMALS */
+
+function babyTalkAnimal(animal) {
+
+  if (!("speechSynthesis" in window)) {
+    alert("Speech is not supported by this browser.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const sounds = {
+    Dog: "Woof woof!",
+    Cat: "Meow meow!",
+    Lion: "Roar!",
+    Elephant: "Trumpet!"
+  };
+
+  const speech = new SpeechSynthesisUtterance(
+    sounds[animal]
+  );
+
+  speech.rate = 0.8;
+  speech.pitch = 1.1;
+  speech.volume = 0.7;
+
+  speechSynthesis.speak(speech);
+}
+
+
+/* VOLUME CONTROL */
+
+const babyVolumeControl =
+  document.getElementById("babySoundVolume");
+
+babyVolumeControl.addEventListener(
+  "input",
+  function() {
+
+    document.getElementById(
+      "babyVolumeLabel"
+    ).textContent = this.value + "%";
+
+  }
+);
+
+
+/* SLEEP MODE */
+
+let babySleepTimer = null;
+
+function babyStartSleep() {
+
+  babyJoyStopAllSounds();
+
+  document.body.style.transition =
+    "background 2s";
+
+  document.body.style.background = "#202044";
+
+  document.getElementById(
+    "babySleepMessage"
+  ).textContent =
+    "🌙 Rest peacefully, little star!";
+
+}
+
+function babyStopSleep() {
+
+  document.body.style.background = "#fff0f7";
+
+  document.getElementById(
+    "babySleepMessage"
+  ).textContent =
+    "Welcome back! 🌈";
+
+}
+
+</script>
+
+<!-- END OF BABYJOY PART 14 -->
+
+<!-- ================================= -->
+<!-- BABYJOY PART 15 -->
+<!-- PARENT DASHBOARD -->
+<!-- ================================= -->
+
+<style>
+.bj-parent {
+  background: #f1edff;
+  padding: 20px;
+  margin: 12px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.bj-stat {
+  display: inline-block;
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 5px;
+  min-width: 110px;
+  box-shadow: 0 3px 8px #ddd;
+}
+
+.bj-parent button {
+  background: #8b72ee;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin: 5px;
+  font-size: 16px;
+}
+</style>
+
+<section id="babyjoyParent"
+class="bj-parent">
+
+<h1>👨‍👩‍👧 Parent Dashboard</h1>
+
+<p>Welcome to the BabyJoy family centre!</p>
+
+<div id="babyParentLock">
+
+<h3>🔐 Parent Access</h3>
+
+<p>Enter your parent PIN to continue.</p>
+
+<input
+type="password"
+id="babyParentPIN"
+placeholder="Enter PIN"
+maxlength="8">
+
+<button onclick="babyUnlockParent()">
+Unlock Dashboard
+</button>
+
+<p id="babyParentMessage"></p>
+
+</div>
+
+<div id="babyParentContent"
+style="display:none;">
+
+<h2>📊 Child Activity Overview</h2>
+
+<div class="bj-stat">
+<h2 id="parentStars">0 ⭐</h2>
+<p>Stars</p>
+</div>
+
+<div class="bj-stat">
+<h2 id="parentGames">0 🎮</h2>
+<p>Games</p>
+</div>
+
+<div class="bj-stat">
+<h2 id="parentLearning">0 📚</h2>
+<p>Learning</p>
+</div>
+
+<div class="bj-stat">
+<h2 id="parentMinutes">0 ⏱️</h2>
+<p>Minutes</p>
+</div>
+
+<h3>🌟 Parent Notes</h3>
+
+<textarea
+id="babyParentNotes"
+rows="4"
+placeholder="Write your notes here..."
+style="width:95%;border-radius:12px;padding:12px;">
+</textarea>
+
+<br>
+
+<button onclick="babySaveParentNotes()">
+Save Notes
+</button>
+
+<button onclick="babyCloseParent()">
+Lock Dashboard
+</button>
+
+<p id="babyNotesMessage"></p>
+
+</div>
+
+</section>
+
+<script>
+
+/* BABYJOY PARENT DASHBOARD */
+
+const BABY_PARENT_PIN = "2468";
+
+let babyParentData = {
+  games: 0,
+  learning: 0,
+  minutes: 0
+};
+
+function babyUnlockParent() {
+
+  const enteredPIN =
+    document.getElementById(
+      "babyParentPIN"
+    ).value;
+
+  if (enteredPIN === BABY_PARENT_PIN) {
+
+    document.getElementById(
+      "babyParentLock"
+    ).style.display = "none";
+
+    document.getElementById(
+      "babyParentContent"
+    ).style.display = "block";
+
+    babyUpdateParentDashboard();
+
+  } else {
+
+    document.getElementById(
+      "babyParentMessage"
+    ).textContent =
+      "Incorrect PIN. Please try again.";
+
+  }
+
+}
+
+function babyCloseParent() {
+
+  document.getElementById(
+    "babyParentContent"
+  ).style.display = "none";
+
+  document.getElementById(
+    "babyParentLock"
+  ).style.display = "block";
+
+  document.getElementById(
+    "babyParentPIN"
+  ).value = "";
+
+}
+
+function babyUpdateParentDashboard() {
+
+  document.getElementById(
+    "parentStars"
+  ).textContent =
+    babyJoyStars + " ⭐";
+
+  document.getElementById(
+    "parentGames"
+  ).textContent =
+    babyParentData.games + " 🎮";
+
+  document.getElementById(
+    "parentLearning"
+  ).textContent =
+    babyParentData.learning + " 📚";
+
+  document.getElementById(
+    "parentMinutes"
+  ).textContent =
+    babyParentData.minutes + " ⏱️";
+
+}
+
+function babySaveParentNotes() {
+
+  const notes = document.getElementById(
+    "babyParentNotes"
+  ).value;
+
+  try {
+
+    localStorage.setItem(
+      "babyJoyParentNotes",
+      notes
+    );
+
+    document.getElementById(
+      "babyNotesMessage"
+    ).textContent =
+      "Notes saved successfully! ⭐";
+
+  } catch(error) {
+
+    document.getElementById(
+      "babyNotesMessage"
+    ).textContent =
+      "Unable to save notes.";
+
+  }
+
+}
+
+
+/* LOAD SAVED NOTES */
+
+try {
+
+  document.getElementById(
+    "babyParentNotes"
+  ).value =
+    localStorage.getItem(
+      "babyJoyParentNotes"
+    ) || "";
+
+} catch(error) {}
+
+
+/* ACTIVITY TRACKING */
+
+function babyTrackGame() {
+
+  babyParentData.games++;
+
+  babyUpdateParentDashboard();
+
+}
+
+function babyTrackLearning() {
+
+  babyParentData.learning++;
+
+  babyUpdateParentDashboard();
+
+}
+
+
+/* PLAYTIME TRACKER */
+
+setInterval(function() {
+
+  babyParentData.minutes++;
+
+  babyUpdateParentDashboard();
+
+}, 60000);
+
+</script>
+
+<!-- END OF BABYJOY PART 15 -->
+
+<!-- ================================= -->
+<!-- BABYJOY PART 16 -->
+<!-- PROFESSIONAL HOME NAVIGATION -->
+<!-- ================================= -->
+
+<style>
+.bj-home {
+  padding: 18px;
+  background: linear-gradient(135deg,#fff0f7,#e8e4ff);
+  text-align: center;
+  border-radius: 20px;
+}
+
+.bj-home-header {
+  background: #ff83b8;
+  color: white;
+  padding: 25px 10px;
+  border-radius: 20px;
+}
+
+.bj-nav {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  padding: 15px 0;
+}
+
+.bj-nav button {
+  border: 0;
+  border-radius: 18px;
+  padding: 20px 8px;
+  font-size: 18px;
+  background: white;
+  color: #663399;
+  box-shadow: 0 4px 10px #ddd;
+}
+
+.bj-nav button:active {
+  background: #ffe0ef;
+}
+
+.bj-section {
+  padding: 20px;
+  margin-top: 15px;
+  border-radius: 20px;
+  background: white;
+}
+
+.bj-section[hidden] {
+  display: none !important;
+}
+
+.bj-back {
+  background: #8b72ee;
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 12px;
+}
+</style>
+
+<section id="babyJoyMainHome" class="bj-home">
+
+<div class="bj-home-header">
+<h1>🌈 BabyJoy</h1>
+<h3>Little Fun World</h3>
+<p>Play • Learn • Discover • Dream</p>
+</div>
+
+<h2>⭐ Welcome, Little Star!</h2>
+<p>What would you like to explore today?</p>
+
+<div class="bj-nav">
+
+<button onclick="bjNavigate('home')">
+🏠 Home
+</button>
+
+<button onclick="bjNavigate('games')">
+🎮 Games
+</button>
+
+<button onclick="bjNavigate('animals')">
+🦁 Animals
+</button>
+
+<button onclick="bjNavigate('music')">
+🎵 Music
+</button>
+
+<button onclick="bjNavigate('learning')">
+📚 Learning
+</button>
+
+<button onclick="bjNavigate('sleep')">
+🌙 Sleep Time
+</button>
+
+<button onclick="bjNavigate('parents')">
+👨‍👩‍👧 Parents
+</button>
+
+<button onclick="bjNavigate('adventure')">
+✨ Adventures
+</button>
+
+</div>
+
+<div id="bjPage-home" class="bj-section">
+<h2>🏠 Home Sweet Home</h2>
+<p>Welcome to your little world of discovery!</p>
+<div style="font-size:55px;">🌈 🧸 ⭐ 🎈</div>
+</div>
+
+<div id="bjPage-games" class="bj-section" hidden>
+<h2>🎮 Game Centre</h2>
+<p>Let's play together!</p>
+<button class="bj-back"
+onclick="bjOpenExisting('babyjoyGames')">
+Open Games
+</button>
+</div>
+
+<div id="bjPage-animals" class="bj-section" hidden>
+<h2>🦁 Animal Kingdom</h2>
+<p>Meet wonderful animals!</p>
+<p>🐶 🐱 🐘 🦁 🐵 🐼</p>
+</div>
+
+<div id="bjPage-music" class="bj-section" hidden>
+<h2>🎵 Music World</h2>
+<p>Enjoy your favourite music!</p>
+</div>
+
+<div id="bjPage-learning" class="bj-section" hidden>
+<h2>📚 Learning Centre</h2>
+<p>Discover letters, numbers and colours!</p>
+</div>
+
+<div id="bjPage-sleep" class="bj-section" hidden>
+<h2>🌙 Sleep Time</h2>
+<p>Time to relax, little star.</p>
+<button class="bj-back"
+onclick="babyStartSleep()">
+Start Sleep Mode
+</button>
+</div>
+
+<div id="bjPage-parents" class="bj-section" hidden>
+<h2>👨‍👩‍👧 Parent Centre</h2>
+<p>Manage your child's activities.</p>
+</div>
+
+<div id="bjPage-adventure" class="bj-section" hidden>
+<h2>✨ Adventure World</h2>
+<p>Explore exciting activities!</p>
+</div>
+
+<button class="bj-back"
+onclick="bjNavigate('home')">
+🏠 Return Home
+</button>
+
+</section>
+
+<script>
+
+/* BABYJOY NAVIGATION ENGINE */
+
+function bjNavigate(page) {
+
+  const pages = [
+    "home",
+    "games",
+    "animals",
+    "music",
+    "learning",
+    "sleep",
+    "parents",
+    "adventure"
+  ];
+
+  if (!pages.includes(page)) return;
+
+  pages.forEach(function(name) {
+
+    const section = document.getElementById(
+      "bjPage-" + name
+    );
+
+    if (section) {
+      section.hidden = name !== page;
+    }
+
+  });
+
+  if (page !== "sleep" &&
+      typeof babyStopSleep === "function") {
+    babyStopSleep();
+  }
+
+  document.getElementById(
+    "babyJoyMainHome"
+  ).scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+}
+
+function bjOpenExisting(id) {
+
+  const target = document.getElementById(id);
+
+  if (target) {
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+
+}
+
+/* INITIAL PAGE */
+
+bjNavigate("home");
+
+</script>
+
+<!-- END OF BABYJOY PART 16 -->
+
+<!-- ================================= -->
+<!-- BABYJOY PART 17 -->
+<!-- CONTENT CONNECTION SYSTEM -->
+<!-- ================================= -->
+
+<style>
+.bj-launcher {
+  background: #fff;
+  padding: 18px;
+  margin: 12px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 3px 10px #ddd;
+}
+
+.bj-launcher button {
+  background: #8b72ee;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 18px;
+  margin: 5px;
+  font-size: 16px;
+}
+</style>
+
+<section id="babyJoyConnections"
+style="padding:15px;background:#fff0f7;">
+
+<h2 style="text-align:center;">
+🔗 BabyJoy Content Connections
+</h2>
+
+<div class="bj-launcher">
+<h3>🦁 Animal Kingdom</h3>
+<button onclick="bjConnect('animals')">
+Explore Animals
+</button>
+</div>
+
+<div class="bj-launcher">
+<h3>🎮 Games</h3>
+<button onclick="bjConnect('games')">
+Play Games
+</button>
+</div>
+
+<div class="bj-launcher">
+<h3>📚 Learning</h3>
+<button onclick="bjConnect('learning')">
+Start Learning
+</button>
+</div>
+
+<div class="bj-launcher">
+<h3>🎵 Music</h3>
+<button onclick="bjConnect('music')">
+Open Music
+</button>
+</div>
+
+<div class="bj-launcher">
+<h3>🌙 Sleep Time</h3>
+<button onclick="bjConnect('sleep')">
+Open Sleep Time
+</button>
+</div>
+
+<div class="bj-launcher">
+<h3>👨‍👩‍👧 Parent Centre</h3>
+<button onclick="bjConnect('parents')">
+Open Parent Centre
+</button>
+</div>
+
+</section>
+
+<script>
+
+/* BABYJOY CONTENT CONNECTION ENGINE */
+
+function bjFindSection(ids) {
+
+  for (let i = 0; i < ids.length; i++) {
+
+    const element = document.getElementById(ids[i]);
+
+    if (element) return element;
+
+  }
+
+  return null;
+
+}
+
+function bjConnect(category) {
+
+  const connections = {
+
+    animals: [
+      "babyjoyAnimals",
+      "animalSection",
+      "animals",
+      "babyAnimals"
+    ],
+
+    games: [
+      "babyjoyGames"
+    ],
+
+    learning: [
+      "babyjoyAdvanced",
+      "learningSection"
+    ],
+
+    music: [
+      "babyjoyMusic",
+      "musicSection",
+      "musicCategory"
+    ],
+
+    sleep: [
+      "babySleepMode"
+    ],
+
+    parents: [
+      "babyjoyParent"
+    ]
+
+  };
+
+  if (category === "sleep" &&
+      typeof babyStartSleep === "function") {
+
+    babyStartSleep();
+
+  }
+
+  if (category === "parents") {
+
+    const parent = bjFindSection(
+      connections.parents
+    );
+
+    if (parent) {
+
+      parent.scrollIntoView({
+        behavior: "smooth"
+      });
+
+      return;
+
+    }
+
+    return;
+
+  }
+
+  const target = bjFindSection(
+    connections[category] || []
+  );
+
+  if (target) {
+
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } else {
+
+    alert(
+      "This section is still being connected. 🌈"
+    );
+
+  }
+
+}
+
+console.log(
+  "BabyJoy Part 17 connections loaded!"
+);
+
+</script>
+
+<!-- END OF BABYJOY PART 17 -->
+
+<!-- ================================= -->
+<!-- BABYJOY PART 18 -->
+<!-- SMART AUDIO MANAGER -->
+<!-- ================================= -->
+
+<style>
+.bj-audio-panel {
+  background: white;
+  padding: 20px;
+  margin: 12px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.bj-audio-button {
+  background: #8b72ee;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  padding: 14px;
+  margin: 6px;
+  font-size: 17px;
+  min-width: 100px;
+}
+
+.bj-audio-button:active {
+  background: #ff83b8;
+}
+</style>
+
+<section id="babyJoyAudioManager"
+class="bj-audio-panel">
+
+<h1>🔊 BabyJoy Sound Studio</h1>
+
+<p>Discover the sounds of the animal kingdom!</p>
+
+<div id="bjAnimalSoundButtons">
+
+<button class="bj-audio-button"
+onclick="bjPlayAnimal('dog')">
+🐶 Dog
+</button>
+
+<button class="bj-audio-button"
+onclick="bjPlayAnimal('cat')">
+🐱 Cat
+</button>
+
+<button class="bj-audio-button"
+onclick="bjPlayAnimal('lion')">
+🦁 Lion
+</button>
+
+<button class="bj-audio-button"
+onclick="bjPlayAnimal('elephant')">
+🐘 Elephant
+</button>
+
+<button class="bj-audio-button"
+onclick="bjPlayAnimal('cow')">
+🐮 Cow
+</button>
+
+<button class="bj-audio-button"
+onclick="bjPlayAnimal('bird')">
+🐦 Bird
+</button>
+
+</div>
+
+<h2 id="bjSoundTitle">
+Choose an animal!
+</h2>
+
+<p id="bjSoundDescription">
+Tap an animal to hear its sound.
+</p>
+
+<div class="bj-audio-panel">
+
+<h3>🎚️ Volume Control</h3>
+
+<input
+type="range"
+id="bjMasterVolume"
+min="0"
+max="100"
+value="70"
+style="width:90%;">
+
+<p id="bjMasterVolumeText">70%</p>
+
+<button class="bj-audio-button"
+onclick="bjStopAudio()">
+🔇 Stop All Sounds
+</button>
+
+</div>
+
+<div class="bj-audio-panel">
+
+<h3>🎵 Music Player</h3>
+
+<input
+type="file"
+id="bjMusicFile"
+accept="audio/*">
+
+<br>
+
+<button class="bj-audio-button"
+onclick="bjPlayMusic()">
+▶ Play Music
+</button>
+
+<button class="bj-audio-button"
+onclick="bjPauseMusic()">
+⏸ Pause
+</button>
+
+<audio
+id="bjMusicPlayer"
+controls
+style="width:100%;margin-top:15px;">
+</audio>
+
+</div>
+
+</section>
+
+<script>
+
+/* BABYJOY AUDIO ENGINE */
+
+let bjCurrentAudio = null;
+let bjCurrentMusicURL = null;
+
+let bjVolume = 0.7;
+
+const bjAnimalSounds = {
+
+  dog: {
+    title: "Dog 🐶",
+    description: "A dog says woof woof!",
+    speech: "Woof woof!"
+  },
+
+  cat: {
+    title: "Cat 🐱",
+    description: "A cat says meow!",
+    speech: "Meow meow!"
+  },
+
+  lion: {
+    title: "Lion 🦁",
+    description: "A lion gives a mighty roar!",
+    speech: "Roar!"
+  },
+
+  elephant: {
+    title: "Elephant 🐘",
+    description: "An elephant makes a trumpet sound!",
+    speech: "Trumpet!"
+  },
+
+  cow: {
+    title: "Cow 🐮",
+    description: "A cow says moo moo!",
+    speech: "Moo moo!"
+  },
+
+  bird: {
+    title: "Bird 🐦",
+    description: "A little bird sings!",
+    speech: "Tweet tweet!"
+  }
+
+};
+
+
+/* PLAY ANIMAL SOUND */
+
+function bjPlayAnimal(animal) {
+
+  const data = bjAnimalSounds[animal];
+
+  if (!data) return;
+
+  bjStopAudio();
+
+  document.getElementById(
+    "bjSoundTitle"
+  ).textContent = data.title;
+
+  document.getElementById(
+    "bjSoundDescription"
+  ).textContent = data.description;
+
+  if ("speechSynthesis" in window) {
+
+    const sound = new SpeechSynthesisUtterance(
+      data.speech
+    );
+
+    sound.rate = 0.8;
+    sound.pitch = 1.1;
+    sound.volume = bjVolume;
+
+    speechSynthesis.speak(sound);
+
+  }
+
+}
+
+
+/* MASTER VOLUME */
+
+document.getElementById(
+  "bjMasterVolume"
+).addEventListener("input", function() {
+
+  bjVolume = Number(this.value) / 100;
+
+  document.getElementById(
+    "bjMasterVolumeText"
+  ).textContent = this.value + "%";
+
+  document.getElementById(
+    "bjMusicPlayer"
+  ).volume = bjVolume;
+
+});
+
+
+/* STOP AUDIO */
+
+function bjStopAudio() {
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  const player = document.getElementById(
+    "bjMusicPlayer"
+  );
+
+  player.pause();
+
+}
+
+
+/* MUSIC PLAYER */
+
+function bjPlayMusic() {
+
+  const file = document.getElementById(
+    "bjMusicFile"
+  ).files[0];
+
+  const player = document.getElementById(
+    "bjMusicPlayer"
+  );
+
+  if (file) {
+
+    if (bjCurrentMusicURL) {
+      URL.revokeObjectURL(bjCurrentMusicURL);
+    }
+
+    bjCurrentMusicURL = URL.createObjectURL(file);
+
+    player.src = bjCurrentMusicURL;
+    player.volume = bjVolume;
+
+  }
+
+  if (!player.src) {
+    alert("Please select a music file first.");
+    return;
+  }
+
+  player.play().catch(function() {
+    alert("Unable to play this audio file.");
+  });
+
+}
+
+
+function bjPauseMusic() {
+
+  document.getElementById(
+    "bjMusicPlayer"
+  ).pause();
+
+}
+
+console.log(
+  "🌈 BabyJoy Smart Audio Manager Ready!"
+);
+
+</script>
+
+<!-- END OF BABYJOY PART 18 -->
+
+<!-- ================================= -->
+<!-- BABYJOY PART 19 -->
+<!-- OFFLINE AND STORAGE MANAGER -->
+<!-- ================================= -->
+
+<style>
+.bj-storage {
+  background: white;
+  padding: 20px;
+  margin: 12px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.bj-storage button {
+  background: #8b72ee;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 20px;
+  margin: 5px;
+}
+
+.bj-storage-status {
+  padding: 15px;
+  background: #e9f7ff;
+  border-radius: 15px;
+  font-weight: bold;
+}
+</style>
+
+<section id="babyJoyOffline"
+class="bj-storage">
+
+<h1>📦 BabyJoy Offline Centre</h1>
+
+<div class="bj-storage-status">
+<p id="bjConnectionStatus">
+Checking connection...
+</p>
+</div>
+
+<div class="bj-storage">
+<h2>💾 Progress Storage</h2>
+
+<p id="bjSavedStatus">
+Your progress is ready to be saved.
+</p>
+
+<button onclick="bjSaveProgress()">
+Save Progress
+</button>
+
+<button onclick="bjLoadProgress()">
+Load Progress
+</button>
+
+</div>
+
+<div class="bj-storage">
+<h2>📊 Storage Information</h2>
+
+<p id="bjStorageInfo">
+Checking available browser storage...
+</p>
+
+<button onclick="bjCheckStorage()">
+Check Storage
+</button>
+
+</div>
+
+<div class="bj-storage">
+<h2>⭐ Your BabyJoy Rewards</h2>
+
+<h1 id="bjOfflineStars">0 ⭐</h1>
+
+<p>Your collected stars.</p>
+
+</div>
+
+</section>
+
+<script>
+
+/* BABYJOY OFFLINE SYSTEM */
+
+function bjUpdateConnection() {
+
+  const status = document.getElementById(
+    "bjConnectionStatus"
+  );
+
+  if (navigator.onLine) {
+
+    status.textContent =
+      "📶 Internet connection available";
+
+  } else {
+
+    status.textContent =
+      "📴 You are currently offline";
+
+  }
+
+}
+
+window.addEventListener(
+  "online",
+  bjUpdateConnection
+);
+
+window.addEventListener(
+  "offline",
+  bjUpdateConnection
+);
+
+bjUpdateConnection();
+
+
+/* SAVE PROGRESS */
+
+function bjSaveProgress() {
+
+  const progress = {
+
+    stars: typeof babyJoyStars === "number"
+      ? babyJoyStars : 0,
+
+    savedAt: new Date().toISOString(),
+
+    version: "BabyJoy-19"
+
+  };
+
+  try {
+
+    localStorage.setItem(
+      "babyJoyOfflineProgress",
+      JSON.stringify(progress)
+    );
+
+    document.getElementById(
+      "bjSavedStatus"
+    ).textContent =
+      "Progress saved successfully! ⭐";
+
+    bjUpdateStars();
+
+  } catch(error) {
+
+    document.getElementById(
+      "bjSavedStatus"
+    ).textContent =
+      "Storage unavailable.";
+
+  }
+
+}
+
+
+/* LOAD PROGRESS */
+
+function bjLoadProgress() {
+
+  try {
+
+    const saved = localStorage.getItem(
+      "babyJoyOfflineProgress"
+    );
+
+    if (!saved) {
+
+      document.getElementById(
+        "bjSavedStatus"
+      ).textContent =
+        "No saved progress found.";
+
+      return;
+
+    }
+
+    const progress = JSON.parse(saved);
+
+    if (typeof progress.stars === "number") {
+
+      babyJoyStars = Math.max(
+        0,
+        progress.stars
+      );
+
+      localStorage.setItem(
+        "babyJoyStars",
+        babyJoyStars
+      );
+
+    }
+
+    bjUpdateStars();
+
+    document.getElementById(
+      "bjSavedStatus"
+    ).textContent =
+      "Progress restored successfully! 🌈";
+
+  } catch(error) {
+
+    document.getElementById(
+      "bjSavedStatus"
+    ).textContent =
+      "Unable to restore progress.";
+
+  }
+
+}
+
+
+/* UPDATE STAR DISPLAY */
+
+function bjUpdateStars() {
+
+  document.getElementById(
+    "bjOfflineStars"
+  ).textContent =
+    babyJoyStars + " ⭐";
+
+}
+
+
+/* STORAGE INFORMATION */
+
+async function bjCheckStorage() {
+
+  const display = document.getElementById(
+    "bjStorageInfo"
+  );
+
+  if (!navigator.storage ||
+      !navigator.storage.estimate) {
+
+    display.textContent =
+      "Storage estimates are not supported by this browser.";
+
+    return;
+
+  }
+
+  try {
+
+    const estimate =
+      await navigator.storage.estimate();
+
+    const used =
+      (estimate.usage || 0) / 1024 / 1024;
+
+    const quota =
+      (estimate.quota || 0) / 1024 / 1024;
+
+    display.textContent =
+      "Used: " + used.toFixed(2) +
+      " MB | Estimated available quota: " +
+      quota.toFixed(2) + " MB";
+
+  } catch(error) {
+
+    display.textContent =
+      "Unable to check storage.";
+
+  }
+
+}
+
+bjLoadProgress();
+bjCheckStorage();
+
+console.log(
+  "BabyJoy Offline Centre Ready!"
+);
+
+</script>
+
+<!-- END OF BABYJOY PART 19 -->
+
+<!-- ================================= -->
+<!-- BABYJOY PART 20 -->
+<!-- INSTALLABLE APP SYSTEM -->
+<!-- ================================= -->
+
+<section id="babyJoyInstall"
+style="padding:20px;text-align:center;
+background:linear-gradient(135deg,#fff0f7,#e8e4ff);
+border-radius:20px;margin:12px;">
+
+<h2>📱 Install BabyJoy</h2>
+
+<div style="font-size:65px;">🌈🧸</div>
+
+<h3>BabyJoy – Little Fun World</h3>
+
+<p>Bring your little world of fun to your home screen!</p>
+
+<button id="babyInstallButton"
+style="background:#8b72ee;color:white;
+padding:15px 25px;border:0;
+border-radius:15px;font-size:18px;">
+
+📲 Install BabyJoy
+
+</button>
+
+<p id="babyInstallMessage">
+Your installation option will appear when supported.
+</p>
+
+</section>
+
+<script>
+
+/* BABYJOY PWA INSTALL SYSTEM */
+
+let babyInstallPrompt = null;
+
+// App theme
+const babyTheme = document.createElement("meta");
+
+babyTheme.name = "theme-color";
+babyTheme.content = "#ff83b8";
+
+document.head.appendChild(babyTheme);
+
+// Connect application manifest
+const babyManifest = document.createElement("link");
+
+babyManifest.rel = "manifest";
+babyManifest.href = "./manifest.json";
+
+document.head.appendChild(babyManifest);
+
+// Capture installation event
+window.addEventListener(
+  "beforeinstallprompt",
+  function(event) {
+
+    event.preventDefault();
+
+    babyInstallPrompt = event;
+
+    document.getElementById(
+      "babyInstallMessage"
+    ).textContent =
+      "BabyJoy is ready to install! 🌈";
+
+  }
+);
+
+// Installation button
+document.getElementById(
+  "babyInstallButton"
+).addEventListener("click", async function() {
+
+  if (!babyInstallPrompt) {
+
+    document.getElementById(
+      "babyInstallMessage"
+    ).textContent =
+      "If installation is unavailable, open your browser menu and check for Add to Home Screen.";
+
+    return;
+
+  }
+
+  babyInstallPrompt.prompt();
+
+  const result = await babyInstallPrompt.userChoice;
+
+  document.getElementById(
+    "babyInstallMessage"
+  ).textContent =
+    result.outcome === "accepted"
+      ? "Installation accepted! 🌈"
+      : "Installation was not completed.";
+
+  babyInstallPrompt = null;
+
+});
+
+// Detect installed application
+window.addEventListener(
+  "appinstalled",
+  function() {
+
+    document.getElementById(
+      "babyInstallMessage"
+    ).textContent =
+      "BabyJoy has been installed! 🎉";
+
+  }
+);
+
+// Register service worker
+if ("serviceWorker" in navigator) {
+
+  window.addEventListener("load", function() {
+
+    navigator.serviceWorker.register(
+      "./service-worker.js"
+    ).then(function(registration) {
+
+      console.log(
+        "BabyJoy service worker registered!",
+        registration.scope
+      );
+
+    }).catch(function(error) {
+
+      console.log(
+        "Service worker registration pending:",
+        error
+      );
+
+    });
+
+  });
+
+}
+
+console.log("BabyJoy PWA system initialized!");
+
+</script>
+
+<!-- END OF BABYJOY PART 20 -->
