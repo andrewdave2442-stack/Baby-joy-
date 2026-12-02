@@ -1,0 +1,116 @@
+
+/* =====================================
+   BABYJOY PART 22
+   OFFLINE SERVICE WORKER
+===================================== */
+
+const BABYJOY_CACHE = "babyjoy-v22";
+
+const BABYJOY_FILES = [
+  "./",
+  "./index.html",
+  "./manifest.json"
+];
+
+/* INSTALL BABYJOY OFFLINE ENGINE */
+
+self.addEventListener("install", function(event) {
+
+  event.waitUntil(
+
+    caches.open(BABYJOY_CACHE).then(function(cache) {
+
+      return cache.addAll(BABYJOY_FILES);
+
+    })
+
+  );
+
+  self.skipWaiting();
+
+});
+
+
+/* ACTIVATE NEW VERSION */
+
+self.addEventListener("activate", function(event) {
+
+  event.waitUntil(
+
+    caches.keys().then(function(names) {
+
+      return Promise.all(
+
+        names.map(function(name) {
+
+          if (name !== BABYJOY_CACHE) {
+            return caches.delete(name);
+          }
+
+        })
+
+      );
+
+    })
+
+  );
+
+  self.clients.claim();
+
+});
+
+
+/* LOAD SAVED FILES */
+
+self.addEventListener("fetch", function(event) {
+
+  if (event.request.method !== "GET") {
+    return;
+  }
+
+  const requestURL = new URL(event.request.url);
+
+  if (requestURL.origin !== self.location.origin) {
+    return;
+  }
+
+  event.respondWith(
+
+    caches.match(event.request).then(function(savedFile) {
+
+      if (savedFile) {
+        return savedFile;
+      }
+
+      return fetch(event.request).then(function(response) {
+
+        if (
+          response &&
+          response.status === 200 &&
+          response.type === "basic"
+        ) {
+
+          const copy = response.clone();
+
+          caches.open(BABYJOY_CACHE).then(function(cache) {
+            cache.put(event.request, copy);
+          });
+
+        }
+
+        return response;
+
+      }).catch(function() {
+
+        return caches.match("./index.html");
+
+      });
+
+    })
+
+  );
+
+});
+
+
+console.log("🌈 BabyJoy Offline Engine Activated!");
